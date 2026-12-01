@@ -40,15 +40,15 @@
       <div class="bw-mon-sec">
         <div class="bw-mon-h"><svg class="bw-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z M9 12l2 2 4-4"/></svg>Veiligheidssysteem</div>
         <div class="bw-mon-big" data-goto="inspecties#inspectielijst" role="link" tabindex="0" title="Naar de werkplekinspecties" data-alert="kpi_inspecties|dagen_sinds_inspectie|>|30" data-warn="kpi_inspecties|dagen_sinds_inspectie|>|14" data-good="kpi_inspecties|dagen_sinds_inspectie|<|15"><b data-kpi data-fmt="int" data-source="kpi_inspecties" data-field="dagen_sinds_inspectie" data-row="0">—</b><span>dagen sinds laatste werkplekinspectie<small>norm: minimaal 1× per maand</small></span></div>
-        <div class="bw-mon-row" data-goto="toolboxmeetings#toolboxlijst" role="link" tabindex="0" title="Naar de gehouden toolboxen" data-alert="kpi_toolboxen|tekort|>|0" data-warn="kpi_toolboxen|dagen_sinds|>|30" data-good="kpi_toolboxen|tekort|<|0.01;kpi_toolboxen|dagen_sinds|<|31">
+        <div class="bw-mon-row" data-goto="toolboxmeetings#toolboxlijst" role="link" tabindex="0" title="Naar de toolboxmeetings" data-alert="kpi_toolboxen|niveau|>|1" data-warn="kpi_toolboxen|niveau|=|1" data-good="kpi_toolboxen|niveau|=|0;kpi_toolboxen|dagen_sinds|<|31">
           <div class="l"><i></i>Toolboxen 2026</div><div class="v"><b><span data-kpi data-fmt="int" data-source="kpi_toolboxen" data-field="toolboxen_totaal" data-row="0">—</span><small> / 10</small></b></div>
           <div class="bar" data-bar="kpi_toolboxen|toolboxen_totaal|10"><i></i></div>
-          <div class="s">laatste <span data-kpi data-fmt="int" data-source="kpi_toolboxen" data-field="dagen_sinds" data-row="0">—</span> dagen geleden · nu nodig <span data-kpi data-fmt="int" data-source="kpi_toolboxen" data-field="nodig_nu" data-row="0">—</span></div>
+          <div class="s">laatste <span data-kpi data-fmt="int" data-source="kpi_toolboxen" data-field="dagen_sinds" data-row="0">—</span> d geleden · <span data-kpi data-source="kpi_toolboxen" data-field="stand_kort" data-row="0">—</span></div>
         </div>
         <div class="bw-mon-row" data-goto="inspecties#score-trend" role="link" tabindex="0" title="Naar werkplekinspecties en score per maand" data-alert="kpi_inspecties|score_90d|<|80" data-good="kpi_inspecties|score_90d|>|79.99">
-          <div class="l"><i></i>Score werkplekinspecties 90 dagen</div><div class="v"><b data-kpi data-fmt="score" data-source="kpi_inspecties" data-field="score_90d" data-row="0">—</b></div>
+          <div class="l"><i></i>Werkplekinspecties</div><div class="v"><b data-kpi data-fmt="score" data-source="kpi_inspecties" data-field="score_90d" data-row="0">—</b></div>
           <div class="bar" data-bar="kpi_inspecties|score_90d|100"><i></i></div>
-          <div class="s"><span data-kpi data-fmt="int" data-source="kpi_inspecties" data-field="inspecties_90d" data-row="0">—</span> werkplekinspecties · norm ≥ 80%</div>
+          <div class="s">score · <span data-kpi data-fmt="int" data-source="kpi_inspecties" data-field="inspecties_90d" data-row="0">—</span> in 90 dagen · norm ≥ 80%</div>
         </div>
       </div>
       <div class="bw-mon-sec bw-wind" id="wind-38m">
@@ -380,7 +380,7 @@
   <section class="bw-page" id="toolboxmeetings" role="tabpanel" hidden>
     <h2 class="bw-h2">Toolboxmeetings <span class="bw-src">Bouwpas toolboxregistratie · 2026</span></h2>
     <div class="bw-tiles">
-      <div class="bw-tile hero" data-alert="kpi_toolboxen|tekort|>|0" data-good="kpi_toolboxen|tekort|<|1"><div class="bw-lbl">Toolboxen 2026</div><div class="bw-val"><span data-kpi data-fmt="int" data-source="kpi_toolboxen" data-field="toolboxen_totaal" data-row="0">—</span><small> / 10</small></div><div class="bw-sub">nu nodig naar rato: <span data-kpi data-fmt="int" data-source="kpi_toolboxen" data-field="nodig_nu" data-row="0">—</span></div></div>
+      <div class="bw-tile hero" data-alert="kpi_toolboxen|niveau|>|1" data-warn="kpi_toolboxen|niveau|=|1" data-good="kpi_toolboxen|niveau|=|0"><div class="bw-lbl">Toolboxen 2026</div><div class="bw-val"><span data-kpi data-fmt="int" data-source="kpi_toolboxen" data-field="toolboxen_totaal" data-row="0">—</span><small> / 10</small></div><div class="bw-sub"><span data-kpi data-source="kpi_toolboxen" data-field="stand_tekst" data-row="0">—</span> (naar rato)</div></div>
       <div class="bw-tile" data-warn="kpi_toolboxen|dagen_sinds|>|30"><div class="bw-lbl">Laatste toolbox</div><div class="bw-val"><span data-kpi data-fmt="int" data-source="kpi_toolboxen" data-field="dagen_sinds" data-row="0">—</span><small> dagen</small></div><div class="bw-sub">geleden</div></div>
       <div class="bw-tile"><div class="bw-lbl">Deelnames</div><div class="bw-val" data-kpi data-fmt="int" data-source="kpi_toolboxen" data-field="deelnemers_totaal" data-row="0">—</div><div class="bw-sub">gemiddeld <span data-kpi data-fmt="int" data-source="kpi_toolboxen" data-field="gem_deelnemers" data-row="0">—</span> per toolbox</div></div>
     </div>
@@ -580,7 +580,7 @@
       <div class="bw-tile"><div class="bw-lbl">Bouwliften</div><div class="bw-val" data-kpi data-fmt="int" data-source="kpi_materieel" data-field="bouwliften" data-row="0">—</div><div class="bw-sub">personen/goederen</div></div>
       <div class="bw-tile"><div class="bw-lbl">Hefsteigers</div><div class="bw-val" data-kpi data-fmt="int" data-source="kpi_materieel" data-field="hefsteigers" data-row="0">—</div><div class="bw-sub">Poolsterstraat en Mercuriusweg</div></div>
       <div class="bw-tile"><div class="bw-lbl">Hoogwerkers</div><div class="bw-val" data-kpi data-fmt="int" data-source="kpi_materieel" data-field="hoogwerkers" data-row="0">—</div><div class="bw-sub">+ <span data-kpi data-fmt="int" data-source="kpi_materieel" data-field="mobiel" data-row="0">—</span> mobiele kraan / verreiker</div></div>
-      <div class="bw-tile" data-alert="kpi_materieel|keuring_onbekend|>|0" data-warn="kpi_materieel|datum_ontbreekt|>|0" data-good="kpi_materieel|datum_ontbreekt|=|0"><div class="bw-lbl">Keuring gecontroleerd</div><div class="bw-val"><span data-kpi data-fmt="int" data-source="kpi_materieel" data-field="keuring_ok" data-row="0">—</span><small>/ <span data-kpi data-fmt="int" data-source="kpi_materieel" data-field="totaal" data-row="0">—</span></small></div><div class="bw-sub">keuringsdatum nog vast te leggen: <span data-kpi data-fmt="int" data-source="kpi_materieel" data-field="datum_ontbreekt" data-row="0">—</span></div><div class="bw-norm">VCA 9.2 · vervaldatum direct herkenbaar</div></div>
+      <div class="bw-tile" data-alert="kpi_materieel|keuring_onbekend|>|0" data-warn="kpi_materieel|datum_ontbreekt|>|0" data-good="kpi_materieel|datum_ontbreekt|=|0"><div class="bw-lbl">Keuring gecontroleerd</div><div class="bw-val"><span data-kpi data-fmt="int" data-source="kpi_materieel" data-field="keuring_ok" data-row="0">—</span><small>/ <span data-kpi data-fmt="int" data-source="kpi_materieel" data-field="in_gebruik" data-row="0">—</span></small></div><div class="bw-sub">keuringsdatum nog vast te leggen: <span data-kpi data-fmt="int" data-source="kpi_materieel" data-field="datum_ontbreekt" data-row="0">—</span></div><div class="bw-norm">VCA 9.2 · vervaldatum direct herkenbaar</div></div>
     </div>
     <div class="bw-grid">
       <div class="bw-card wide" id="materieellijst">
@@ -1049,7 +1049,7 @@ dash.calc('leidend_overzicht', {
       { id: 'L3', kpi: 'Opgepakt met maatregel', definitie: 'Aandeel onveilige situaties en ongevallen met een vastgelegde maatregel; daarnaast aandeel afgehandeld.', bron: 'Capptions', doel: '100% van de onveilige meldingen', stand: pc(m.maatregel_pct) + ' (afgehandeld ' + pc(m.afgehandeld_pct) + ')', status: st(m.maatregel_pct >= 1, m.maatregel_pct >= 0.9) },
       { id: 'L5', kpi: 'Goede voorbeelden', definitie: 'Aandeel goede voorbeelden in alle meldingen.', bron: 'Capptions', doel: '30–60%', stand: pc(m.goed_aandeel) + ' (' + m.goed_n + ')', status: st(m.goed_aandeel >= 0.3 && m.goed_aandeel <= 0.6, m.goed_aandeel >= 0.2) },
       { id: 'L6', kpi: 'Complimenten in werkplekinspecties', definitie: 'Werkplekinspecties waarin een compliment is gegeven; streven naar 3 complimenten op 1 correctie.', bron: 'Capptions 2a', doel: 'in elke werkplekinspectie', stand: m.compliment_ja + ' van ' + m.compliment_beoordeeld + ' (' + pc(m.compliment_pct) + ')', status: st(m.compliment_pct >= 1, m.compliment_pct >= 0.75) },
-      { id: 'L8', kpi: 'Toolboxen', definitie: 'Toolboxmeetings op het project in Bouwpas, naar rato van de norm; daarnaast het aantal deelnames.', bron: 'Bouwpas', doel: '10 per jaar (VCA**)', stand: t.toolboxen_totaal + ' van ' + t.nodig_nu + ' nodig · ' + t.deelnemers_totaal + ' deelnames', status: st(t.tekort <= 0, t.tekort <= 1) },
+      { id: 'L8', kpi: 'Toolboxen', definitie: 'Toolboxmeetings op het project in Bouwpas, naar rato van de norm; daarnaast het aantal deelnames.', bron: 'Bouwpas', doel: '10 per jaar (VCA**)', stand: t.toolboxen_totaal + ' van ' + t.nodig_nu + ' nodig' + (t.gepland ? ' · ' + t.gepland + ' gepland' : '') + ' · ' + t.deelnemers_totaal + ' deelnames', status: st(t.niveau === 0, t.niveau === 1) },
       { id: 'L9', kpi: 'Acties op tijd', definitie: 'Open acties met verstreken deadline.', bron: 'Dashboard (actielijst)', doel: '0 te laat', stand: a.te_laat + ' te laat · ' + a.open + ' open', status: st(a.te_laat === 0, false) }
     ];
   }
@@ -1057,7 +1057,7 @@ dash.calc('leidend_overzicht', {
 
 dash.calc('kpi_toolboxen', {
   title: 'Toolboxen (Bouwpas)',
-  description: 'Toolboxmeetings voor Boogiewood in 2026 uit de Bouwpas-toolboxregistratie: aantal, deelnames, laatste toolbox en de norm naar rato (VCA**: 10 per jaar).',
+  description: 'Toolboxmeetings voor Boogiewood in 2026 uit de Bouwpas-toolboxregistratie: aantal, deelnames, laatste toolbox, geplande toolboxen en de norm naar rato (VCA**: 10 per jaar, afgerond). Niveau 0 = op norm, 1 = achter maar ingepland, 2 = achter.',
   inputs: ['project', 'toolboxen'],
   fn: (project, toolboxen) => {
     const peil = new Date(project[0].peildatum);
@@ -1066,6 +1066,8 @@ dash.calc('kpi_toolboxen', {
     const laatste = tb.map((t) => t.datum).sort().pop() || '';
     const start = new Date(jaar + '-01-01');
     const fractie = (peil - start) / (365 * 864e5);
+    const nodig = Math.round(10 * fractie);
+    const gepland = Number(project[0].toolboxen_gepland || 0);
     return [{
       toolboxen_totaal: tb.length,
       deelnemers_totaal: tb.reduce((s, t) => s + Number(t.deelnemers), 0),
@@ -1073,8 +1075,13 @@ dash.calc('kpi_toolboxen', {
       laatste,
       dagen_sinds: laatste ? Math.round((peil - new Date(laatste)) / 864e5) : null,
       norm_tot_nu: Math.round(10 * fractie * 10) / 10,
-      nodig_nu: Math.ceil(10 * fractie),
-      tekort: Math.max(0, Math.ceil(10 * fractie) - tb.length)
+      nodig_nu: nodig,
+      tekort: Math.max(0, nodig - tb.length),
+      gepland: gepland,
+      tekort_na_planning: Math.max(0, nodig - tb.length - gepland),
+      niveau: tb.length >= nodig ? 0 : tb.length + gepland >= nodig ? 1 : 2,
+      stand_kort: gepland ? gepland + ' gepland' + (project[0].toolboxen_gepland_toelichting ? ' ' + String(project[0].toolboxen_gepland_toelichting).replace(/^\d+\s*/, '') : '') : 'nu nodig ' + nodig,
+      stand_tekst: (gepland ? gepland + ' gepland' + (project[0].toolboxen_gepland_toelichting ? ' ' + String(project[0].toolboxen_gepland_toelichting).replace(/^\d+\s*/, '') : '') + ' · ' : '') + 'nu nodig ' + nodig
     }];
   }
 });
@@ -1121,12 +1128,13 @@ dash.calc('kpi_keuringen', {
 
 dash.calc('kpi_materieel', {
   title: 'Kranen & materieel',
-  description: 'Aantallen torenkranen (fase 1 en gepland fase 2), bouwliften, hefsteigers, hoogwerkers en mobiel materieel, plus keuringsstatus.',
+  description: 'Aantallen torenkranen (fase 1 en gepland fase 2), bouwliften, hefsteigers, hoogwerkers en mobiel materieel, plus keuringsstatus van het materieel dat nu in gebruik is (gepland materieel telt pas mee na plaatsing).',
   inputs: ['materieel', 'materieel_status'],
   fn: (materieel, materieel_status) => {
     const s = Object.fromEntries(materieel_status.map((r) => [r.id, r]));
     const actief = materieel.filter((m) => m.status !== 'Gepland fase 2' && m.status !== 'Afgevoerd');
     const tel = (t) => actief.filter((m) => m.type === t).length;
+    const inGebruik = actief.filter((m) => !/Gepland/.test(m.status));
     return [{
       torenkranen_f1: tel('Torenkraan'),
       kranen_f2: materieel.filter((m) => m.status === 'Gepland fase 2').length,
@@ -1135,11 +1143,12 @@ dash.calc('kpi_materieel', {
       hoogwerkers: tel('Hoogwerker'),
       mobiel: tel('Mobiele kraan') + tel('Verreiker'),
       totaal: actief.length,
-      keuring_onbekend: actief.filter((m) => s[m.id].keuring_status === 'Onbekend').length,
-      keuring_ok: actief.filter((m) => ['Geldig', 'Gecontroleerd', 'Verloopt'].includes(s[m.id].keuring_status)).length,
-      datum_ontbreekt: actief.filter((m) => !m.keuring_geldig_tot).length,
-      keuring_verlopen: actief.filter((m) => s[m.id].keuring_status === 'Verlopen').length,
-      keuring_binnenkort: actief.filter((m) => s[m.id].keuring_status === 'Verloopt').length
+      in_gebruik: inGebruik.length,
+      keuring_onbekend: inGebruik.filter((m) => s[m.id].keuring_status === 'Onbekend').length,
+      keuring_ok: inGebruik.filter((m) => ['Geldig', 'Gecontroleerd', 'Verloopt'].includes(s[m.id].keuring_status)).length,
+      datum_ontbreekt: inGebruik.filter((m) => !m.keuring_geldig_tot).length,
+      keuring_verlopen: inGebruik.filter((m) => s[m.id].keuring_status === 'Verlopen').length,
+      keuring_binnenkort: inGebruik.filter((m) => s[m.id].keuring_status === 'Verloopt').length
     }];
   }
 });
@@ -1502,15 +1511,15 @@ dash.calc('meldingen_onderwerp', {
 
 dash.calc('meldingen_bedrijf', {
   title: 'Meldingen per partij',
-  description: 'Aantal onveilige situaties en goede voorbeelden per betrokken partij. Bedrijfsnamen zijn gelijkgetrokken (HKM = HKM Bouw, Onkruid en van Kooten = Onkruijt & Van Kooten); een melding over twee partijen telt bij beide.',
+  description: 'Aantal onveilige situaties en goede voorbeelden per betrokken partij. Bedrijfsnamen zijn gelijkgetrokken (HKM = HKM Bouw, Onkruid en van Kooten = Onkruijt & Van Kooten); een melding over meer partijen telt bij elke partij.',
   inputs: ['meldingen'],
   fn: (meldingen) => {
-    const ALIAS = { 'van meulen': 'Vermeulen', vermeulen: 'Vermeulen', scalar: 'Scalar Verticaal', hkm: 'HKM Bouw', 'hkm bouw': 'HKM Bouw', hamlet: 'Hamlet', desa: 'Desa', reneco: 'ReneCo', vorm: 'VORM', ctbb: 'CTBB', viatraject: 'Via Traject', gortemulder: 'Gortenmulder', 'roco kraanbediening': 'Roco Kraanbediening', 'onkruid en van kooten': 'Onkruijt & Van Kooten', 'onkruijt en van kooten': 'Onkruijt & Van Kooten' };
+    const ALIAS = { 'van meulen': 'Vermeulen', vermeulen: 'Vermeulen', scalar: 'Scalar Verticaal', hkm: 'HKM Bouw', 'hkm bouw': 'HKM Bouw', hamlet: 'Hamlet', desa: 'Desa', reneco: 'ReneCo', vorm: 'VORM', ctbb: 'CTBB', viatraject: 'Via Traject', gortemulder: 'Gortenmulder', 'roco kraanbediening': 'Roco Kraanbediening', roco: 'Roco Kraanbediening', 'alle partijen': 'Alle partijen', 'onkruid en van kooten': 'Onkruijt & Van Kooten', 'onkruijt en van kooten': 'Onkruijt & Van Kooten' };
     const titel = (t) => t.replace(/\b\w/g, (c) => c.toUpperCase());
     const partijen = (s) => {
       const t = String(s || '').trim();
       if (!t || /^n\.?v\.?t\.?$/i.test(t)) return ['Niet opgegeven'];
-      const delen = ALIAS[t.toLowerCase()] ? [t] : t.split(/\s+(?:en|&)\s+|\s*\/\s*/i);
+      const delen = ALIAS[t.toLowerCase()] ? [t] : t.split(/\s*,\s*|\s+(?:en|&)\s+|\s*\/\s*/i).filter((d) => d.trim());
       return delen.map((d) => ALIAS[d.trim().toLowerCase()] || titel(d.trim()));
     };
     const m = new Map();
@@ -1539,9 +1548,9 @@ dash.calc('vca_toets', {
     const meting = {
       tra: () => { const r = q['TRA-procedure toegepast']; const n = open(/^R03$/); return { gemeten: n ? n + ' open' : pct(r), toelichting: 'In werkplekinspecties ' + pct(r) + ' toegepast (' + r.nee + '× nee)' + (n ? '; TRA voor het stapsgewijs verwijderen van de randbeveiliging (Vloet/VORM) nog open.' : '.'), status: r.pct >= 0.95 && !n ? 'Voldoet' : 'Aandacht' }; },
       lmra: () => { const r = q['LMRA toegepast']; return { gemeten: pct(r), toelichting: 'LMRA gecontroleerd in de werkplekinspecties: ' + pct(r) + ' ja (' + r.nee + '× nee). Een aparte LMRA-registratie is niet nodig.', status: r.pct >= 0.9 ? 'Voldoet' : r.pct >= 0.8 ? 'Aandacht' : 'Niet voldaan' }; },
-      vca_diploma: () => ({ gemeten: Math.round(100 * bz.vca_pct) + '%', toelichting: bz.vca_geldig + ' van ' + bz.geregistreerd + ' geregistreerden geldig. ' + ((bz.vca_verlopen + bz.vca_niet_gecontroleerd) ? bz.vca_verlopen + ' verlopen en ' + bz.vca_niet_gecontroleerd + ' niet gecontroleerd' + (bz.vca_probleem_actief ? ', waarvan ' + bz.vca_probleem_actief + ' de laatste 8 weken op de bouw.' : '; geen van hen was de laatste 8 weken op de bouw.') : 'Geen verlopen of ongecontroleerde diploma’s.') + (bz.vca_verloopt ? ' ' + bz.vca_verloopt + ' verloopt binnenkort.' : ''), status: bz.vca_probleem_actief === 0 ? 'Voldoet' : 'Aandacht' }),
-      startgesprek: () => { const a = q['Startgesprek onderaannemers'], b = q['Startgesprek inleners']; const ja = a.ja + b.ja, nee = a.nee + b.nee; const p = ja + nee ? ja / (ja + nee) : 0; return { gemeten: Math.round(100 * bz.instructie_pct) + '%', toelichting: 'Poortinstructie (eenmalig, blijft geldig) gevolgd door ' + Math.round(100 * bz.instructie_pct) + '%' + (bz.instructie_niet_uitgenodigd ? ', ' + bz.instructie_niet_uitgenodigd + ' nog niet uitgenodigd' : '') + '. Startgesprekken OA/inleners in werkplekinspecties: ' + Math.round(100 * p) + '%.', status: bz.instructie_pct >= 0.95 && p >= 0.95 ? 'Voldoet' : 'Aandacht' }; },
-      toolbox: () => { const gepl = Number(project[0].toolboxen_gepland || 0); const opSchema = tbk.toolboxen_totaal + gepl >= 10; return { gemeten: tbk.toolboxen_totaal + '× in 2026' + (gepl ? ' + ' + gepl + ' gepland' : ''), toelichting: 'Toolboxen op het project in Bouwpas, de laatste ' + tbk.dagen_sinds + ' dagen geleden. ' + (gepl ? 'Met de ' + gepl + ' geplande toolboxen' + (project[0].toolboxen_gepland_toelichting ? ' (' + project[0].toolboxen_gepland_toelichting + ')' : '') + ' komt 2026 op ' + (tbk.toolboxen_totaal + gepl) + '; norm VCA** 10 per jaar.' : 'Naar rato zijn er nu ' + Math.ceil(tbk.norm_tot_nu) + ' nodig (10 per jaar).'), status: tbk.toolboxen_totaal >= tbk.norm_tot_nu || opSchema ? 'Voldoet' : tbk.toolboxen_totaal >= tbk.norm_tot_nu * 0.4 ? 'Aandacht' : 'Niet voldaan' }; },
+      vca_diploma: () => ({ gemeten: Math.min(bz.vca_pct < 1 ? 99 : 100, Math.round(100 * bz.vca_pct)) + '%', toelichting: bz.vca_geldig + ' van ' + bz.geregistreerd + ' geregistreerden geldig. ' + ((bz.vca_verlopen + bz.vca_niet_gecontroleerd) ? bz.vca_verlopen + ' verlopen en ' + bz.vca_niet_gecontroleerd + ' niet gecontroleerd' + (bz.vca_probleem_actief ? ', waarvan ' + bz.vca_probleem_actief + ' de laatste 8 weken op de bouw.' : '; geen van hen was de laatste 8 weken op de bouw.') : 'Geen verlopen of ongecontroleerde diploma’s.') + (bz.vca_verloopt ? ' ' + bz.vca_verloopt + ' verloopt binnenkort.' : ''), status: bz.vca_probleem_actief === 0 ? 'Voldoet' : 'Aandacht' }),
+      startgesprek: () => { const a = q['Startgesprek onderaannemers'], b = q['Startgesprek inleners']; const ja = a.ja + b.ja, nee = a.nee + b.nee; const p = ja + nee ? ja / (ja + nee) : 0; return { gemeten: Math.min(bz.instructie_pct < 1 ? 99 : 100, Math.round(100 * bz.instructie_pct)) + '%', toelichting: 'Poortinstructie (eenmalig, blijft geldig) gevolgd door ' + Math.min(bz.instructie_pct < 1 ? 99 : 100, Math.round(100 * bz.instructie_pct)) + '%' + (bz.instructie_niet_uitgenodigd ? ', ' + bz.instructie_niet_uitgenodigd + ' nog niet uitgenodigd' : '') + '. Startgesprekken OA/inleners in werkplekinspecties: ' + Math.round(100 * p) + '%.', status: bz.instructie_pct >= 0.95 && p >= 0.95 ? 'Voldoet' : 'Aandacht' }; },
+      toolbox: () => { const gepl = Number(project[0].toolboxen_gepland || 0); const opSchema = tbk.toolboxen_totaal + gepl >= 10; return { gemeten: tbk.toolboxen_totaal + '× in 2026' + (gepl ? ' + ' + gepl + ' gepland' : ''), toelichting: 'Toolboxen op het project in Bouwpas, de laatste ' + tbk.dagen_sinds + ' dagen geleden. ' + (gepl ? 'Met de ' + gepl + ' geplande toolboxen' + (project[0].toolboxen_gepland_toelichting ? ' (' + project[0].toolboxen_gepland_toelichting + ')' : '') + ' komt 2026 op ' + (tbk.toolboxen_totaal + gepl) + '; norm VCA** 10 per jaar.' : 'Naar rato zijn er nu ' + tbk.nodig_nu + ' nodig (10 per jaar).'), status: tbk.toolboxen_totaal >= tbk.nodig_nu || opSchema ? 'Voldoet' : tbk.toolboxen_totaal >= tbk.norm_tot_nu * 0.4 ? 'Aandacht' : 'Niet voldaan' }; },
       taal: () => { const tot = bp_talen.reduce((s, r) => s + r.aantal, 0); const nl = (bp_talen.find((r) => r.taal === 'Nederlands') || { aantal: 0 }).aantal; const n = bp_talen.filter((r) => r.taal !== 'Nederlands').length; const cp = open(/^R20$/); return { gemeten: Math.round(100 * (tot - nl) / tot) + '% anderstalig', toelichting: 'Instructie in ' + (n + 1) + ' talen; ' + bz.nationaliteiten + ' nationaliteiten op het project. ' + (cp ? 'Communicatieplan voor anderstaligen nog niet in de documentenset (actie R20).' : 'Afspraken voor anderstaligen afgerond (actie R20).'), status: cp ? 'Aandacht' : 'Voldoet' }; },
       vgm_plan: () => { const nok = vgdocs.filter((d) => ['Opmerkingen', 'Ontbreekt', 'Wacht op akkoord VORM'].includes(d.status)).length; const r = q['VGM-projectplan actueel']; return { gemeten: nok + ' open', toelichting: nok + ' documenten met opmerkingen, ontbrekend of zonder akkoord; in werkplekinspecties ' + pct(r) + ' “actueel”.', status: nok ? 'Aandacht' : 'Voldoet' }; },
       bhv: () => { const n = open(/^A\d+$/); const aed = keuringen_status.some((k) => /AED/i.test(k.materieel) && k.keur_status === 'Verlopen'); return { gemeten: n + ' open', toelichting: (n ? 'BHV-plan v1.1: ' + n + ' acties vóór vrijgave nog open' : 'BHV-plan: acties vóór vrijgave afgerond') + (aed ? '. Keuring AED op de bouw is verlopen.' : '; AED gekeurd.'), status: n || aed ? 'Aandacht' : 'Voldoet' }; },
@@ -1655,17 +1664,17 @@ dash.calc('doelen', {
     const toon = (v, norm, marge) => v >= norm ? 'ok' : v >= norm - marge ? 'warn' : 'bad';
     const label = { ok: 'Op norm', warn: 'Aandacht', bad: 'Onder norm' };
     const rij = (id, doel, grondslag, stand, waarde, norm, t, nul) => ({ id, doel, grondslag, stand, waarde, norm, toon: t, status: nul && t === 'bad' ? nul : label[t] });
-    const tbT = tb.tekort === 0 ? 'ok' : tb.toolboxen_totaal >= tb.norm_tot_nu - 1 ? 'warn' : 'bad';
+    const tbT = ['ok', 'warn', 'bad'][tb.niveau];
     const wpiT = ins.maanden_gemist === 0 ? 'ok' : ins.maanden_gemist === 1 ? 'warn' : 'bad';
     const r = [
-      rij('toolboxen', 'Toolboxen', 'VCA** · 10 per jaar', tb.toolboxen_totaal + ' van 10 · nu nodig ' + Math.ceil(tb.norm_tot_nu), tb.toolboxen_totaal / 10, tb.norm_tot_nu / 10, tbT),
+      rij('toolboxen', 'Toolboxen', 'VCA** · 10 per jaar', tb.toolboxen_totaal + ' van 10' + (tb.gepland ? ' · ' + tb.gepland + ' gepland' : ' · nu nodig ' + tb.nodig_nu), tb.toolboxen_totaal / 10, tb.norm_tot_nu / 10, tbT),
       rij('wpi', 'Werkplekinspectie elke maand', 'VCA 7.1', ins.maanden_gedekt + ' van ' + ins.maanden_totaal + ' maanden', ins.maanden_totaal ? ins.maanden_gedekt / ins.maanden_totaal : null, 1, wpiT),
       rij('score', 'Score werkplekinspecties', 'Norm ≥ 80% · laatste 90 dagen', ins.score_90d == null ? '—' : ins.score_90d + '%', ins.score_90d == null ? null : ins.score_90d / 100, 0.8, ins.score_90d == null ? 'warn' : toon(ins.score_90d, 80, 5))
     ];
     if (k4 && k4.n) r.push(rij('k4y', 'Externe inspectie Knowledge4You', 'Norm VORM Bouw ' + komma(k4.norm) + '%', komma(k4.laatste) + '% laatste meting', k4.laatste / 100, k4.norm / 100, toon(k4.laatste, k4.norm, 3)));
     r.push(
       rij('meldingen', 'Meldingen afgehandeld', 'Norm VORM ≥ 80%', mv.afgehandeld == null ? '—' : Math.round(100 * mv.afgehandeld) + '%', mv.afgehandeld, 0.8, mv.afgehandeld == null ? 'warn' : toon(mv.afgehandeld, 0.8, 0.1)),
-      rij('vca', 'VCA geldig', 'VCA 3.2 / 3.3 · iedereen', Math.round(100 * bz.vca_pct) + '% · ' + bz.vca_actie + ' met actie', bz.vca_pct, 1, bz.vca_actie === 0 ? 'ok' : bz.vca_pct >= 0.9 ? 'warn' : 'bad'),
+      rij('vca', 'VCA geldig', 'VCA 3.2 / 3.3 · iedereen', Math.min(bz.vca_pct < 1 ? 99 : 100, Math.round(100 * bz.vca_pct)) + '% · ' + bz.vca_actie + ' met actie', bz.vca_pct, 1, bz.vca_actie === 0 ? 'ok' : bz.vca_pct >= 0.9 ? 'warn' : 'bad'),
       rij('lti', 'Ongevallen met verzuim', 'Doel 0 · IF ' + komma(fi.if), fi.lti + (fi.lti === 1 ? ' ongeval' : ' ongevallen'), null, null, fi.lti === 0 ? 'ok' : 'bad', 'Niet gehaald'),
       rij('acties', 'Open acties hoge prioriteit', 'Doel 0', ac.hoog_open + ' open' + (ac.te_laat ? ' · ' + ac.te_laat + ' te laat' : ''), null, null, ac.hoog_open === 0 ? 'ok' : 'bad', 'Actie nodig')
     );
@@ -1815,7 +1824,7 @@ const fDate = (s) => s ? asDate(s).toLocaleDateString(NL, { day: 'numeric', mont
 const fDay = (s) => s ? asDate(s).toLocaleDateString(NL, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }) : '—';
 const FMT = {
   int: (v) => v == null ? 'onbekend' : nInt.format(Number(v)),
-  pct: (v) => v == null ? 'onbekend' : nPct.format(Number(v)),
+  pct: (v) => v == null ? 'onbekend' : nPct.format(Number(v) < 1 ? Math.min(Number(v), 0.99) : Number(v)),
   dec1: (v) => v == null ? 'onbekend' : nDec.format(Number(v)),
   score: (v) => v == null ? 'onbekend' : nInt.format(Number(v)) + '%',
   pct1: (v) => v == null ? 'onbekend' : nDec.format(Number(v)) + '%',
@@ -2266,6 +2275,7 @@ function drawTable(id, sources, rows, cols, opts = {}) {
   const st = TS[id] || (TS[id] = { k: opts.sort || null, dir: opts.dir || 1, q: '', f: opts.filter || 'alle' });
   if (!table.dataset.bound) {
     table.dataset.bound = '1';
+    table.querySelectorAll('thead th').forEach((th, i) => { if (cols[i] && cols[i].num) th.classList.add('num'); });
     table.querySelectorAll('thead th').forEach((th, i) => th.addEventListener('click', () => {
       const c = cols[i];
       if (st.k === c.k) st.dir *= -1; else { st.k = c.k; st.dir = c.num || c.date ? -1 : 1; }
@@ -2301,7 +2311,7 @@ function drawTable(id, sources, rows, cols, opts = {}) {
       if (c.sec) td.className = 'sec';
       if (c.num) td.classList.add('num');
       if (c.wrap) td.classList.add('wrap');
-      if (c.date) td.classList.add('nw');
+      if (c.date || c.nw) td.classList.add('nw');
       const v = r[c.k];
       const txt = c.fmt ? c.fmt(v, r) : (v == null || v === '' ? '—' : String(v));
       if (c.tone && txt !== '') { const tn = c.tone(v, r); td.append(badge(txt, tn)); } else td.textContent = txt;
@@ -2351,7 +2361,7 @@ const COLS = {
     { k: 'dagen', num: true, fmt: (v) => v == null ? '' : v < 0 ? Math.abs(v) + ' te laat' : String(v) }
   ],
   mat: [
-    { k: 'id' }, { k: 'type' }, { k: 'omschrijving', wrap: true }, { k: 'eigenaar', sec: true },
+    { k: 'id', nw: true }, { k: 'type' }, { k: 'omschrijving', wrap: true }, { k: 'eigenaar', sec: true },
     { k: 'status', tone: (v) => v === 'In gebruik' ? 'info' : 'mute' },
     { k: 'keuring_geldig_tot', fmt: (v) => v ? fDate(v) : 'onbekend', sec: true, date: true },
     { k: 'keuring_status', rag: true, tone: toneStatus, fmt: (v) => v === 'Verloopt' ? 'Verloopt ≤ 30 d' : v === 'Onbekend' ? 'Datum onbekend' : v === 'Gecontroleerd' ? 'Geldig · datum onbekend' : v },
@@ -2360,8 +2370,8 @@ const COLS = {
   acties: [
     { k: 'nr' }, { k: 'prioriteit', rag: true, tone: (v) => v === 'Hoog' ? 'bad' : v === 'Middel' ? 'warn' : 'mute', sortv: (r) => ({ Hoog: 0, Middel: 1, Laag: 2 }[r.prioriteit] ?? 3), num: true },
     { k: 'bevinding', wrap: true }, { k: 'gereed_als', wrap: true, fmt: (v) => v || 'onbekend' },
-    { k: 'eigenaar', fmt: (v, r) => v ? v + (r.eigenaar_rol ? ' · ' + r.eigenaar_rol : '') : 'onbekend' + (r.actiehouder ? ' (actiehouder: ' + r.actiehouder + ')' : '') },
-    { k: 'deadline', fmt: (v, r) => v ? fDate(v) : 'onbekend' + (r.moment ? ' (' + r.moment.toLowerCase() + ')' : ''), date: true },
+    { k: 'eigenaar', fmt: (v, r) => v ? v + (r.eigenaar_rol ? ' · ' + r.eigenaar_rol : '') : (r.actiehouder || 'onbekend') },
+    { k: 'deadline', fmt: (v) => v ? fDate(v) : 'Geen datum', date: true },
     { k: 'termijn', rag: true, tone: (v) => ({ 'Te laat': 'bad', 'Deze week': 'warn', 'Op schema': 'info', Gesloten: 'ok' }[v] || 'mute'), fmt: (v, r) => v === 'Te laat' ? r.dagen_over + ' d te laat' : v === 'Deze week' ? (r.dagen_tot === 0 ? 'Vandaag' : 'Nog ' + r.dagen_tot + ' d') : v === 'Op schema' ? 'Nog ' + r.dagen_tot + ' d' : v, sortv: (r) => r.termijn === 'Gesloten' ? 9999 : r.dagen_tot == null ? 9998 : r.dagen_tot, num: true },
   ],
   leidend: [
@@ -2655,7 +2665,7 @@ function drawMensen() {
     box.addEventListener('click', () => goTo(box));
     box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goTo(box); } });
     const top = mk('div', 'top');
-    const pct = mk('span', 'p'); pct.append(mk('b', null, tot ? nPct.format(ok / tot) : '—'), mk('span', null, ' ' + g.tekst));
+    const pct = mk('span', 'p'); pct.append(mk('b', null, tot ? FMT.pct(ok / tot) : '—'), mk('span', null, ' ' + g.tekst));
     top.append(mk('span', 'n', g.label || g.naam), pct);
     const bar = mk('div', 'bar');
     r.filter((x) => x.aantal > 0).forEach((x) => { const i = mk('i'); i.style.width = (tot ? 100 * x.aantal / tot : 0) + '%'; i.style.background = KLEUR[x.toon]; i.title = x.status + ': ' + x.aantal; bar.append(i); });
