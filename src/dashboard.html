@@ -40,7 +40,7 @@
       <div class="bw-mon-sec">
         <div class="bw-mon-h"><svg class="bw-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z M9 12l2 2 4-4"/></svg>Veiligheidssysteem</div>
         <div class="bw-mon-big" data-goto="inspecties#inspectielijst" role="link" tabindex="0" title="Naar de werkplekinspecties" data-alert="kpi_inspecties|dagen_sinds_inspectie|>|30" data-warn="kpi_inspecties|dagen_sinds_inspectie|>|14" data-good="kpi_inspecties|dagen_sinds_inspectie|<|15"><b data-kpi data-fmt="int" data-source="kpi_inspecties" data-field="dagen_sinds_inspectie" data-row="0">—</b><span>dagen sinds laatste werkplekinspectie<small>norm: minimaal 1× per maand</small></span></div>
-        <div class="bw-mon-row" data-goto="inspecties#toolboxlijst" role="link" tabindex="0" title="Naar de gehouden toolboxen" data-alert="kpi_toolboxen|tekort|>|0" data-warn="kpi_toolboxen|dagen_sinds|>|30" data-good="kpi_toolboxen|tekort|<|0.01;kpi_toolboxen|dagen_sinds|<|31">
+        <div class="bw-mon-row" data-goto="toolboxmeetings#toolboxlijst" role="link" tabindex="0" title="Naar de gehouden toolboxen" data-alert="kpi_toolboxen|tekort|>|0" data-warn="kpi_toolboxen|dagen_sinds|>|30" data-good="kpi_toolboxen|tekort|<|0.01;kpi_toolboxen|dagen_sinds|<|31">
           <div class="l"><i></i>Toolboxen 2026</div><div class="v"><b><span data-kpi data-fmt="int" data-source="kpi_toolboxen" data-field="toolboxen_totaal" data-row="0">—</span><small> / 10</small></b></div>
           <div class="bar" data-bar="kpi_toolboxen|toolboxen_totaal|10"><i></i></div>
           <div class="s">laatste <span data-kpi data-fmt="int" data-source="kpi_toolboxen" data-field="dagen_sinds" data-row="0">—</span> dagen geleden · nu nodig <span data-kpi data-fmt="int" data-source="kpi_toolboxen" data-field="nodig_nu" data-row="0">—</span></div>
@@ -77,6 +77,7 @@
     <button class="bw-tab" role="tab" data-tab="werklijst" aria-selected="true">Werklijst <span class="n" data-kpi data-fmt="int" data-source="kpi_werklijst" data-field="urgent" data-row="0">—</span></button>
     <button class="bw-tab" role="tab" data-tab="overzicht" aria-selected="false">Overzicht</button>
     <button class="bw-tab" role="tab" data-tab="inspecties" aria-selected="false">Werkplekinspecties</button>
+    <button class="bw-tab" role="tab" data-tab="toolboxmeetings" aria-selected="false">Toolboxmeetings</button>
     <button class="bw-tab" role="tab" data-tab="meldingen" aria-selected="false">Meldingen</button>
     <button class="bw-tab" role="tab" data-tab="acties" aria-selected="false">Acties <span class="n" data-kpi data-fmt="int" data-source="kpi_acties" data-field="hoog_open" data-row="0">—</span></button>
     <button class="bw-tab" role="tab" data-tab="bouwplaats" aria-selected="false">Bouwplaats</button>
@@ -373,7 +374,10 @@
         </div>
       </div>
     </div>
+  </section>
 
+  <!-- ================= TOOLBOXMEETINGS ================= -->
+  <section class="bw-page" id="toolboxmeetings" role="tabpanel" hidden>
     <h2 class="bw-h2">Toolboxmeetings <span class="bw-src">Bouwpas toolboxregistratie · 2026</span></h2>
     <div class="bw-tiles">
       <div class="bw-tile hero" data-alert="kpi_toolboxen|tekort|>|0" data-good="kpi_toolboxen|tekort|<|1"><div class="bw-lbl">Toolboxen 2026</div><div class="bw-val"><span data-kpi data-fmt="int" data-source="kpi_toolboxen" data-field="toolboxen_totaal" data-row="0">—</span><small> / 10</small></div><div class="bw-sub">nu nodig naar rato: <span data-kpi data-fmt="int" data-source="kpi_toolboxen" data-field="nodig_nu" data-row="0">—</span></div></div>
@@ -2505,7 +2509,7 @@ document.querySelectorAll('#bw [data-goto]').forEach((el) => {
 
 /* ---------------- Doelen, piramide, opvolging, toolboxvoorstel ---------------- */
 const TOON_COL = { ok: 'var(--color-ok)', warn: 'var(--color-warn)', bad: 'var(--color-bad)' };
-const DOEL_GOTO = { toolboxen: 'inspecties#toolboxlijst', wpi: 'inspecties#score-trend', score: 'inspecties#score-trend', k4y: 'inspecties#k4y', meldingen: 'meldingen#opvolging-m', vca: 'bouwplaats#vca-werkgever', lti: 'meldingen#piramide-m', acties: 'acties#actielijst' };
+const DOEL_GOTO = { toolboxen: 'toolboxmeetings#toolboxlijst', wpi: 'inspecties#score-trend', score: 'inspecties#score-trend', k4y: 'inspecties#k4y', meldingen: 'meldingen#opvolging-m', vca: 'bouwplaats#vca-werkgever', lti: 'meldingen#piramide-m', acties: 'acties#actielijst' };
 function drawDoelen() {
   const el = document.getElementById('doelen-lijst');
   const s = state('doelen');
