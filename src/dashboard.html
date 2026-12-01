@@ -76,7 +76,7 @@
   <nav class="bw-tabs" role="tablist" id="tabs">
     <button class="bw-tab" role="tab" data-tab="werklijst" aria-selected="true">Werklijst <span class="n" data-kpi data-fmt="int" data-source="kpi_werklijst" data-field="urgent" data-row="0">—</span></button>
     <button class="bw-tab" role="tab" data-tab="overzicht" aria-selected="false">Overzicht</button>
-    <button class="bw-tab" role="tab" data-tab="inspecties" aria-selected="false">Inspecties</button>
+    <button class="bw-tab" role="tab" data-tab="inspecties" aria-selected="false">Werkplekinspecties</button>
     <button class="bw-tab" role="tab" data-tab="meldingen" aria-selected="false">Meldingen</button>
     <button class="bw-tab" role="tab" data-tab="acties" aria-selected="false">Acties <span class="n" data-kpi data-fmt="int" data-source="kpi_acties" data-field="hoog_open" data-row="0">—</span></button>
     <button class="bw-tab" role="tab" data-tab="bouwplaats" aria-selected="false">Bouwplaats</button>
@@ -136,7 +136,7 @@
       </div>
       <div class="bw-card" id="aandachtspunten">
         <h3>Wat vraagt nu aandacht</h3>
-        <p class="bw-note">Automatisch samengesteld uit inspecties, meldingen, VCA-toets, acties, documenten en materieel.</p>
+        <p class="bw-note">Automatisch samengesteld uit werkplekinspecties, meldingen, VCA-toets, acties, documenten en materieel.</p>
         <div class="bw-tw">
           <table class="bw-table" id="tb-aandacht" data-source="aandachtspunten" data-row-key="id">
             <thead><tr><th data-field="prioriteit">Prioriteit</th><th data-field="categorie" class="sec">Bron</th><th data-field="onderwerp">Onderwerp</th><th data-field="detail">Detail</th></tr></thead>
@@ -241,7 +241,7 @@
         <div class="bw-vca" id="vca-cards" data-source="vca_eisen vca_toets"></div>
       </div>
       <div class="bw-card" id="vca-kwaliteit">
-        <h3>Kwaliteit van de inspecties</h3>
+        <h3>Kwaliteit van de werkplekinspecties</h3>
         <p class="bw-note">Aandeel “Ja” op VCA-relevante vragen in de werkplekinspecties (alleen beoordeelde antwoorden).</p>
         <div class="bw-key"><span><i style="background:var(--color-ok)"></i>≥ 95% op orde</span><span><i style="background:var(--color-warn)"></i>80–95% aandacht</span><span><i style="background:var(--cds-chart-status-critical)"></i>&lt; 80% onder norm</span></div>
         <div class="bw-chartbox"><div class="bw-chart" id="ch-kwaliteit" data-source="kwaliteit_inspecties" style="min-height: 260px"></div></div>
@@ -1044,7 +1044,7 @@ dash.calc('leidend_overzicht', {
       { id: 'L2', kpi: 'Meldingen deze maand', definitie: 'Aantal meldingen (onveilig, bijna-ongeval, goed voorbeeld) in de laatste 30 dagen; daarnaast de laatste 90 dagen.', bron: 'Capptions', doel: 'elke maand meldingen', stand: m.meldingen_30 + ' (waarvan ' + m.goed_30 + ' goed voorbeeld · 90 dagen: ' + m.signalen_90 + ')', status: st(m.meldingen_30 >= 1, false) },
       { id: 'L3', kpi: 'Opgepakt met maatregel', definitie: 'Aandeel onveilige situaties en ongevallen met een vastgelegde maatregel; daarnaast aandeel afgehandeld.', bron: 'Capptions', doel: '100% van de onveilige meldingen', stand: pc(m.maatregel_pct) + ' (afgehandeld ' + pc(m.afgehandeld_pct) + ')', status: st(m.maatregel_pct >= 1, m.maatregel_pct >= 0.9) },
       { id: 'L5', kpi: 'Goede voorbeelden', definitie: 'Aandeel goede voorbeelden in alle meldingen.', bron: 'Capptions', doel: '30–60%', stand: pc(m.goed_aandeel) + ' (' + m.goed_n + ')', status: st(m.goed_aandeel >= 0.3 && m.goed_aandeel <= 0.6, m.goed_aandeel >= 0.2) },
-      { id: 'L6', kpi: 'Complimenten in inspecties', definitie: 'Werkplekinspecties waarin een compliment is gegeven; streven naar 3 complimenten op 1 correctie.', bron: 'Capptions 2a', doel: 'in elke werkplekinspectie', stand: m.compliment_ja + ' van ' + m.compliment_beoordeeld + ' (' + pc(m.compliment_pct) + ')', status: st(m.compliment_pct >= 1, m.compliment_pct >= 0.75) },
+      { id: 'L6', kpi: 'Complimenten in werkplekinspecties', definitie: 'Werkplekinspecties waarin een compliment is gegeven; streven naar 3 complimenten op 1 correctie.', bron: 'Capptions 2a', doel: 'in elke werkplekinspectie', stand: m.compliment_ja + ' van ' + m.compliment_beoordeeld + ' (' + pc(m.compliment_pct) + ')', status: st(m.compliment_pct >= 1, m.compliment_pct >= 0.75) },
       { id: 'L8', kpi: 'Toolboxen', definitie: 'Toolboxmeetings op het project in Bouwpas, naar rato van de norm; daarnaast het aantal deelnames.', bron: 'Bouwpas', doel: '10 per jaar (VCA**)', stand: t.toolboxen_totaal + ' van ' + t.nodig_nu + ' nodig · ' + t.deelnemers_totaal + ' deelnames', status: st(t.tekort <= 0, t.tekort <= 1) },
       { id: 'L9', kpi: 'Acties op tijd', definitie: 'Open acties met verstreken deadline.', bron: 'Dashboard (actielijst)', doel: '0 te laat', stand: a.te_laat + ' te laat · ' + a.open + ' open', status: st(a.te_laat === 0, false) }
     ];
@@ -1461,7 +1461,7 @@ dash.calc('afwijkingen_thema', {
 });
 
 dash.calc('kwaliteit_inspecties', {
-  title: 'Kwaliteit van de inspecties',
+  title: 'Kwaliteit van de werkplekinspecties',
   description: 'Per VCA-relevante inspectievraag: aantal Ja, Nee en niet beoordeeld, en het aandeel Ja van de beoordeelde antwoorden.',
   inputs: ['inspecties'],
   fn: (inspecties) => [
@@ -1533,16 +1533,16 @@ dash.calc('vca_toets', {
     const nInt2 = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     const fDateC = (v) => new Date(v + 'T00:00:00Z').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
     const meting = {
-      tra: () => { const r = q['TRA-procedure toegepast']; const n = open(/^R03$/); return { gemeten: n ? n + ' open' : pct(r), toelichting: 'In inspecties ' + pct(r) + ' toegepast (' + r.nee + '× nee)' + (n ? '; TRA voor het stapsgewijs verwijderen van de randbeveiliging (Vloet/VORM) nog open.' : '.'), status: r.pct >= 0.95 && !n ? 'Voldoet' : 'Aandacht' }; },
+      tra: () => { const r = q['TRA-procedure toegepast']; const n = open(/^R03$/); return { gemeten: n ? n + ' open' : pct(r), toelichting: 'In werkplekinspecties ' + pct(r) + ' toegepast (' + r.nee + '× nee)' + (n ? '; TRA voor het stapsgewijs verwijderen van de randbeveiliging (Vloet/VORM) nog open.' : '.'), status: r.pct >= 0.95 && !n ? 'Voldoet' : 'Aandacht' }; },
       lmra: () => { const r = q['LMRA toegepast']; return { gemeten: pct(r), toelichting: 'LMRA gecontroleerd in de werkplekinspecties: ' + pct(r) + ' ja (' + r.nee + '× nee). Een aparte LMRA-registratie is niet nodig.', status: r.pct >= 0.9 ? 'Voldoet' : r.pct >= 0.8 ? 'Aandacht' : 'Niet voldaan' }; },
       vca_diploma: () => ({ gemeten: Math.round(100 * bz.vca_pct) + '%', toelichting: bz.vca_geldig + ' van ' + bz.geregistreerd + ' geregistreerden geldig. ' + ((bz.vca_verlopen + bz.vca_niet_gecontroleerd) ? bz.vca_verlopen + ' verlopen en ' + bz.vca_niet_gecontroleerd + ' niet gecontroleerd' + (bz.vca_probleem_actief ? ', waarvan ' + bz.vca_probleem_actief + ' de laatste 8 weken op de bouw.' : '; geen van hen was de laatste 8 weken op de bouw.') : 'Geen verlopen of ongecontroleerde diploma’s.') + (bz.vca_verloopt ? ' ' + bz.vca_verloopt + ' verloopt binnenkort.' : ''), status: bz.vca_probleem_actief === 0 ? 'Voldoet' : 'Aandacht' }),
-      startgesprek: () => { const a = q['Startgesprek onderaannemers'], b = q['Startgesprek inleners']; const ja = a.ja + b.ja, nee = a.nee + b.nee; const p = ja + nee ? ja / (ja + nee) : 0; return { gemeten: Math.round(100 * bz.instructie_pct) + '%', toelichting: 'Poortinstructie (eenmalig, blijft geldig) gevolgd door ' + Math.round(100 * bz.instructie_pct) + '%' + (bz.instructie_niet_uitgenodigd ? ', ' + bz.instructie_niet_uitgenodigd + ' nog niet uitgenodigd' : '') + '. Startgesprekken OA/inleners in inspecties: ' + Math.round(100 * p) + '%.', status: bz.instructie_pct >= 0.95 && p >= 0.95 ? 'Voldoet' : 'Aandacht' }; },
+      startgesprek: () => { const a = q['Startgesprek onderaannemers'], b = q['Startgesprek inleners']; const ja = a.ja + b.ja, nee = a.nee + b.nee; const p = ja + nee ? ja / (ja + nee) : 0; return { gemeten: Math.round(100 * bz.instructie_pct) + '%', toelichting: 'Poortinstructie (eenmalig, blijft geldig) gevolgd door ' + Math.round(100 * bz.instructie_pct) + '%' + (bz.instructie_niet_uitgenodigd ? ', ' + bz.instructie_niet_uitgenodigd + ' nog niet uitgenodigd' : '') + '. Startgesprekken OA/inleners in werkplekinspecties: ' + Math.round(100 * p) + '%.', status: bz.instructie_pct >= 0.95 && p >= 0.95 ? 'Voldoet' : 'Aandacht' }; },
       toolbox: () => { const gepl = Number(project[0].toolboxen_gepland || 0); const opSchema = tbk.toolboxen_totaal + gepl >= 10; return { gemeten: tbk.toolboxen_totaal + '× in 2026' + (gepl ? ' + ' + gepl + ' gepland' : ''), toelichting: 'Toolboxen op het project in Bouwpas, de laatste ' + tbk.dagen_sinds + ' dagen geleden. ' + (gepl ? 'Met de ' + gepl + ' geplande toolboxen' + (project[0].toolboxen_gepland_toelichting ? ' (' + project[0].toolboxen_gepland_toelichting + ')' : '') + ' komt 2026 op ' + (tbk.toolboxen_totaal + gepl) + '; norm VCA** 10 per jaar.' : 'Naar rato zijn er nu ' + Math.ceil(tbk.norm_tot_nu) + ' nodig (10 per jaar).'), status: tbk.toolboxen_totaal >= tbk.norm_tot_nu || opSchema ? 'Voldoet' : tbk.toolboxen_totaal >= tbk.norm_tot_nu * 0.4 ? 'Aandacht' : 'Niet voldaan' }; },
       taal: () => { const tot = bp_talen.reduce((s, r) => s + r.aantal, 0); const nl = (bp_talen.find((r) => r.taal === 'Nederlands') || { aantal: 0 }).aantal; const n = bp_talen.filter((r) => r.taal !== 'Nederlands').length; const cp = open(/^R20$/); return { gemeten: Math.round(100 * (tot - nl) / tot) + '% anderstalig', toelichting: 'Instructie in ' + (n + 1) + ' talen; ' + bz.nationaliteiten + ' nationaliteiten op het project. ' + (cp ? 'Communicatieplan voor anderstaligen nog niet in de documentenset (actie R20).' : 'Afspraken voor anderstaligen afgerond (actie R20).'), status: cp ? 'Aandacht' : 'Voldoet' }; },
-      vgm_plan: () => { const nok = vgdocs.filter((d) => ['Opmerkingen', 'Ontbreekt', 'Wacht op akkoord VORM'].includes(d.status)).length; const r = q['VGM-projectplan actueel']; return { gemeten: nok + ' open', toelichting: nok + ' documenten met opmerkingen, ontbrekend of zonder akkoord; in inspecties ' + pct(r) + ' “actueel”.', status: nok ? 'Aandacht' : 'Voldoet' }; },
+      vgm_plan: () => { const nok = vgdocs.filter((d) => ['Opmerkingen', 'Ontbreekt', 'Wacht op akkoord VORM'].includes(d.status)).length; const r = q['VGM-projectplan actueel']; return { gemeten: nok + ' open', toelichting: nok + ' documenten met opmerkingen, ontbrekend of zonder akkoord; in werkplekinspecties ' + pct(r) + ' “actueel”.', status: nok ? 'Aandacht' : 'Voldoet' }; },
       bhv: () => { const n = open(/^A\d+$/); const aed = keuringen_status.some((k) => /AED/i.test(k.materieel) && k.keur_status === 'Verlopen'); return { gemeten: n + ' open', toelichting: (n ? 'BHV-plan v1.1: ' + n + ' acties vóór vrijgave nog open' : 'BHV-plan: acties vóór vrijgave afgerond') + (aed ? '. Keuring AED op de bouw is verlopen.' : '; AED gekeurd.'), status: n || aed ? 'Aandacht' : 'Voldoet' }; },
       inspectie_freq: () => ({ gemeten: k.maanden_gedekt + '/' + k.maanden_totaal, toelichting: 'Volledige maanden met minstens één inspectie; laatste ' + k.dagen_sinds_inspectie + ' dagen geleden.', status: k.maanden_gemist === 0 && k.dagen_sinds_inspectie <= 31 ? 'Voldoet' : k.maanden_gemist <= 1 ? 'Aandacht' : 'Niet voldaan' }),
-      opvolging: () => { const r = q['Bevindingen besproken']; return { gemeten: pct(r), toelichting: r.nee + '× bevindingen niet besproken in de inspecties. Vervolgacties staan in de actielijst met eigenaar en stand.', status: r.pct >= 0.95 ? 'Voldoet' : 'Aandacht' }; },
+      opvolging: () => { const r = q['Bevindingen besproken']; return { gemeten: pct(r), toelichting: r.nee + '× bevindingen niet besproken in de werkplekinspecties. Vervolgacties staan in de actielijst met eigenaar en stand.', status: r.pct >= 0.95 ? 'Voldoet' : 'Aandacht' }; },
       trend: () => ({ gemeten: afwijkingen_thema.length + ' thema’s', toelichting: 'Bevindingen op het project zijn geclassificeerd en leveren input voor de jaarlijkse trendanalyse van het bedrijf.', status: 'Voldoet' }),
       keuring: () => { const s = Object.fromEntries(materieel_status.map((r) => [r.id, r.keuring_status])); const act = materieel.filter((m) => !/Gepland/.test(m.status)); const onb = act.filter((m) => ['Onbekend', 'Verlopen'].includes(s[m.id])).length; const verl = keuringen_status.filter((k) => k.keur_status === 'Verlopen'); const k30 = keuringen_status.filter((k) => k.keur_status === 'Verloopt').length; const n = verl.length + onb; return { gemeten: n ? n + ' verlopen' : (keuringen_status.length + act.length) + ' geldig', toelichting: (verl.length ? 'Keuring verlopen en nog op de bouw: ' + verl.map((k) => k.materieel.replace(/\.+$/, '')).join(', ') + '. ' : 'Alle stuks op de keuringslijst zijn geldig gekeurd. ') + (k30 ? k30 + ' stuks moeten binnen 30 dagen gekeurd worden. ' : '') + 'Kranen, bouwliften en hefsteigers: ' + (onb ? onb + ' zonder aantoonbare keuring.' : 'gekeurd en geldig.'), status: n ? 'Niet voldaan' : k30 ? 'Aandacht' : 'Voldoet' }; },
       onderaannemers: () => { const dp = vgdocs.filter((d) => /deelplan|VGM-plan|VGM-projectplan|Sloopveiligheidsplan/i.test(d.document) && d.partij !== 'VORM'); const ok = dp.filter((d) => ['Definitief', 'Goedgekeurd', 'Actueel', 'Ontvangen'].includes(d.status)).length; return { gemeten: ok + '/' + dp.length, toelichting: ok === dp.length ? 'Alle deelplannen van onderaannemers ontvangen of definitief.' : (dp.length - ok) + ' deelplannen met opmerkingen of zonder akkoord.', status: ok === dp.length ? 'Voldoet' : 'Aandacht' }; },
@@ -1607,8 +1607,8 @@ dash.calc('aandachtspunten', {
     const dagen = (d) => Math.round((peil - new Date(d)) / 864e5);
     const laatste = inspecties.map((i) => i.datum).sort().pop();
     const nl = (iso) => iso ? new Date(iso + 'T00:00:00Z').toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : 'onbekend';
-    if (laatste && dagen(laatste) > 31) add('insp-laatste', 'Hoog', 'Inspecties', 'Geen werkplekinspectie in ' + dagen(laatste) + ' dagen', 'Laatste op ' + nl(laatste) + '. VCA 7.1: minimaal eenmaal per maand.');
-    else if (laatste && dagen(laatste) > 14) { const v = new Date(laatste + 'T00:00:00Z'); v.setUTCDate(v.getUTCDate() + 31); add('insp-laatste', 'Middel', 'Inspecties', 'Werkplekinspectie inplannen vóór ' + nl(v.toISOString().slice(0, 10)), 'Laatste op ' + nl(laatste) + ' (' + dagen(laatste) + ' dagen geleden). VCA 7.1: minimaal eenmaal per maand.'); }
+    if (laatste && dagen(laatste) > 31) add('insp-laatste', 'Hoog', 'Werkplekinspecties', 'Geen werkplekinspectie in ' + dagen(laatste) + ' dagen', 'Laatste op ' + nl(laatste) + '. VCA 7.1: minimaal eenmaal per maand.');
+    else if (laatste && dagen(laatste) > 14) { const v = new Date(laatste + 'T00:00:00Z'); v.setUTCDate(v.getUTCDate() + 31); add('insp-laatste', 'Middel', 'Werkplekinspecties', 'Werkplekinspectie inplannen vóór ' + nl(v.toISOString().slice(0, 10)), 'Laatste op ' + nl(laatste) + ' (' + dagen(laatste) + ' dagen geleden). VCA 7.1: minimaal eenmaal per maand.'); }
     const tl = Object.fromEntries(acties_status.map((r) => [r.nr, r]));
     const laat = acties.filter((a) => tl[a.nr] && tl[a.nr].termijn === 'Te laat');
     if (laat.length) add('laat', 'Hoog', 'Acties', laat.length + (laat.length === 1 ? ' actie' : ' acties') + ' over de deadline', laat.map((a) => a.nr).join(', ') + '. Eigenaren en deadlines staan hieronder bij Deadlines acties.');
@@ -2045,7 +2045,7 @@ function drawMaandInsp() {
   svg.append('g').selectAll('text').data(rows).join('text').attr('x', (d) => x(d.maand) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').attr('font-size', 10).attr('fill', 'var(--color-fg-muted)').text((d) => fMaand(d.maand) + (d.lopend ? '*' : ''));
   const t = tip(el);
   svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (d) => x(d.maand)).attr('width', x.step()).attr('y', 0).attr('height', H).attr('fill', 'transparent')
-    .on('mousemove', (ev, d) => { const [mx, my] = d3.pointer(ev, el.parentElement); t.show([fMaand(d.maand, true) + (d.lopend ? ' (lopend)' : ''), d.inspecties + ' inspecties' + (d.score != null ? ' · score ' + d.score + '%' : '')], mx, my); })
+    .on('mousemove', (ev, d) => { const [mx, my] = d3.pointer(ev, el.parentElement); t.show([fMaand(d.maand, true) + (d.lopend ? ' (lopend)' : ''), d.inspecties + ' werkplekinspecties' + (d.score != null ? ' · score ' + d.score + '%' : '')], mx, my); })
     .on('mouseleave', () => t.hide());
 }
 
@@ -2099,7 +2099,7 @@ function drawScore() {
   svg.append('g').selectAll('text').data(rows).join('text').attr('x', (d) => x(d.maand) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').attr('font-size', 10).attr('fill', 'var(--color-fg-muted)').text((d) => fMaand(d.maand));
   const t = tip(el);
   svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (d) => x(d.maand)).attr('width', x.step()).attr('y', 0).attr('height', H).attr('fill', 'transparent')
-    .on('mousemove', (ev, d) => { const [mx, my] = d3.pointer(ev, el.parentElement); t.show([fMaand(d.maand, true), d.inspecties + ' inspecties', 'Score ' + (d.score == null ? '—' : d.score + '%')], mx, my); })
+    .on('mousemove', (ev, d) => { const [mx, my] = d3.pointer(ev, el.parentElement); t.show([fMaand(d.maand, true), d.inspecties + ' werkplekinspecties', 'Score ' + (d.score == null ? '—' : d.score + '%')], mx, my); })
     .on('mouseleave', () => t.hide());
 }
 
@@ -2622,7 +2622,7 @@ function drawToolboxVoorstel() {
     const body = mk('div', 'b');
     const h = mk('div', 'h'); h.append(mk('b', null, r.thema)); if (r.rang === 1) h.append(mk('span', 'bw-badge info', 'Aanbevolen'));
     const delen = [];
-    if (r.afwijkingen_90d) delen.push(r.afwijkingen_90d + (r.afwijkingen_90d === 1 ? ' afwijking' : ' afwijkingen') + ' bij inspecties');
+    if (r.afwijkingen_90d) delen.push(r.afwijkingen_90d + (r.afwijkingen_90d === 1 ? ' afwijking' : ' afwijkingen') + ' bij werkplekinspecties');
     if (r.meldingen_90d) delen.push(r.meldingen_90d + (r.meldingen_90d === 1 ? ' melding' : ' meldingen'));
     const w = mk('div', 's', delen.join(' en ') + ' in de laatste 90 dagen');
     const l = mk('div', 's', r.laatste_toolbox ? 'Laatste toolbox over dit thema: ' + fDate(r.laatste_toolbox) : 'Nog geen toolbox over dit thema in 2026');
