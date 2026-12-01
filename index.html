@@ -790,10 +790,10 @@ window.dash = {
           <div class="bar" data-bar="kpi_toolboxen|toolboxen_totaal|10"><i></i></div>
           <div class="s">laatste <span data-kpi data-fmt="int" data-source="kpi_toolboxen" data-field="dagen_sinds" data-row="0">—</span> dagen geleden · nu nodig <span data-kpi data-fmt="int" data-source="kpi_toolboxen" data-field="nodig_nu" data-row="0">—</span></div>
         </div>
-        <div class="bw-mon-row" data-goto="inspecties#score-trend" role="link" tabindex="0" title="Naar inspecties en score per maand" data-alert="kpi_inspecties|score_90d|<|80" data-good="kpi_inspecties|score_90d|>|79.99">
-          <div class="l"><i></i>Inspectiescore 90 dagen</div><div class="v"><b data-kpi data-fmt="score" data-source="kpi_inspecties" data-field="score_90d" data-row="0">—</b></div>
+        <div class="bw-mon-row" data-goto="inspecties#score-trend" role="link" tabindex="0" title="Naar werkplekinspecties en score per maand" data-alert="kpi_inspecties|score_90d|<|80" data-good="kpi_inspecties|score_90d|>|79.99">
+          <div class="l"><i></i>Score werkplekinspecties 90 dagen</div><div class="v"><b data-kpi data-fmt="score" data-source="kpi_inspecties" data-field="score_90d" data-row="0">—</b></div>
           <div class="bar" data-bar="kpi_inspecties|score_90d|100"><i></i></div>
-          <div class="s"><span data-kpi data-fmt="int" data-source="kpi_inspecties" data-field="inspecties_90d" data-row="0">—</span> inspecties · norm ≥ 80%</div>
+          <div class="s"><span data-kpi data-fmt="int" data-source="kpi_inspecties" data-field="inspecties_90d" data-row="0">—</span> werkplekinspecties · norm ≥ 80%</div>
         </div>
       </div>
       <div class="bw-mon-sec bw-wind" id="wind-38m">
@@ -1059,10 +1059,10 @@ window.dash = {
   <section class="bw-page" id="inspecties" role="tabpanel" hidden>
     <h2 class="bw-h2">Werkplekinspecties <span class="bw-src">Capptions · 2026</span></h2>
     <div class="bw-tiles">
-      <div class="bw-tile hero"><div class="bw-lbl">Inspecties 2026</div><div class="bw-val" data-kpi data-fmt="int" data-source="kpi_inspecties" data-field="inspecties_totaal" data-row="0">—</div><div class="bw-sub">door <span data-kpi data-fmt="int" data-source="kpi_inspecties" data-field="inspecteurs" data-row="0">—</span> leidinggevenden</div></div>
-      <div class="bw-tile" data-alert="kpi_inspecties|dagen_sinds_inspectie|>|31" data-warn="kpi_inspecties|dagen_sinds_inspectie|>|21" data-good="kpi_inspecties|dagen_sinds_inspectie|<|22"><div class="bw-lbl">Laatste inspectie</div><div class="bw-val"><span data-kpi data-fmt="int" data-source="kpi_inspecties" data-field="dagen_sinds_inspectie" data-row="0">—</span><small> dagen</small></div><div class="bw-sub">geleden · VCA 7.1: elke maand</div></div>
-      <div class="bw-tile" data-warn="kpi_inspecties|score_90d|<|80" data-good="kpi_inspecties|score_90d|>|79"><div class="bw-lbl">Score laatste 90 dagen</div><div class="bw-val"><span data-kpi data-fmt="int" data-source="kpi_inspecties" data-field="score_90d" data-row="0">—</span><small>%</small></div><div class="bw-sub">norm ≥ 80%</div></div>
-      <div class="bw-tile"><div class="bw-lbl">Afwijkingen 2026</div><div class="bw-val" data-kpi data-fmt="int" data-source="kpi_inspecties" data-field="afwijkingen_totaal" data-row="0">—</div><div class="bw-sub"><span data-kpi data-fmt="int" data-source="kpi_inspecties" data-field="afwijkingen_90d" data-row="0">—</span> in de laatste 90 dagen</div></div>
+      <div class="bw-tile hero"><div class="bw-lbl">Werkplekinspecties 2026</div><div class="bw-val" data-kpi data-fmt="int" data-source="kpi_inspecties" data-field="inspecties_totaal" data-row="0">—</div><div class="bw-sub">door <span data-kpi data-fmt="int" data-source="kpi_inspecties" data-field="inspecteurs" data-row="0">—</span> leidinggevenden</div></div>
+      <div class="bw-tile" data-alert="kpi_inspecties|dagen_sinds_inspectie|>|31" data-warn="kpi_inspecties|dagen_sinds_inspectie|>|21" data-good="kpi_inspecties|dagen_sinds_inspectie|<|22"><div class="bw-lbl">Laatste werkplekinspectie</div><div class="bw-val"><span data-kpi data-fmt="int" data-source="kpi_inspecties" data-field="dagen_sinds_inspectie" data-row="0">—</span><small> dagen</small></div><div class="bw-sub">geleden · VCA 7.1: elke maand</div></div>
+      <div class="bw-tile" data-warn="kpi_inspecties|score_90d|<|80" data-good="kpi_inspecties|score_90d|>|79"><div class="bw-lbl">Score werkplekinspecties 90 dagen</div><div class="bw-val"><span data-kpi data-fmt="int" data-source="kpi_inspecties" data-field="score_90d" data-row="0">—</span><small>%</small></div><div class="bw-sub">norm ≥ 80%</div></div>
+      <div class="bw-tile"><div class="bw-lbl">Afwijkingen werkplekinspecties 2026</div><div class="bw-val" data-kpi data-fmt="int" data-source="kpi_inspecties" data-field="afwijkingen_totaal" data-row="0">—</div><div class="bw-sub"><span data-kpi data-fmt="int" data-source="kpi_inspecties" data-field="afwijkingen_90d" data-row="0">—</span> in de laatste 90 dagen</div></div>
     </div>
     <div class="bw-grid">
       <div class="bw-card wide" id="k4y">
@@ -1076,13 +1076,13 @@ window.dash = {
         <div class="bw-chartbox"><div class="bw-chart" id="ch-k4y" data-source="k4y" style="min-height: 220px"></div></div>
       </div>
       <div class="bw-card wide" id="score-trend">
-        <h3>Inspecties en score per maand</h3>
-        <p class="bw-note">Staven: aantal inspecties. Lijn: score = aandeel “Ja” van alle met Ja/Nee beoordeelde checkpunten. Stippellijn: norm 80%.</p>
+        <h3>Werkplekinspecties en score per maand</h3>
+        <p class="bw-note">Staven: aantal werkplekinspecties. Lijn: score = aandeel “Ja” van alle met Ja/Nee beoordeelde checkpunten. Stippellijn: norm 80%.</p>
         <div class="bw-legend" id="lg-score"></div>
         <div class="bw-chartbox"><div class="bw-chart" id="ch-score" data-source="per_maand" style="min-height: 240px"></div></div>
       </div>
       <div class="bw-card" id="per-inspecteur">
-        <h3>Inspectierooster per leidinggevende</h3>
+        <h3>Werkplekinspecties per leidinggevende</h3>
         <p class="bw-note">Wie inspecteert hoe vaak, en wanneer voor het laatst. Gemarkeerd: langer dan 30 dagen geleden.</p>
         <div class="bw-tw short">
           <table class="bw-table" id="tb-inspecteur" data-source="per_inspecteur" data-row-key="door">
@@ -2141,7 +2141,7 @@ dash.calc('per_week', {
 });
 
 dash.calc('per_inspecteur', {
-  title: 'Inspecties per leidinggevende',
+  title: 'Werkplekinspecties per leidinggevende',
   description: 'Per leidinggevende: aantal werkplekinspecties in 2026, score, datum van de laatste en dagen sinds de laatste.',
   inputs: ['project', 'inspecties'],
   fn: (project, inspecties) => {
@@ -2401,7 +2401,7 @@ dash.calc('doelen', {
     const r = [
       rij('toolboxen', 'Toolboxen', 'VCA** · 10 per jaar', tb.toolboxen_totaal + ' van 10 · nu nodig ' + Math.ceil(tb.norm_tot_nu), tb.toolboxen_totaal / 10, tb.norm_tot_nu / 10, tbT),
       rij('wpi', 'Werkplekinspectie elke maand', 'VCA 7.1', ins.maanden_gedekt + ' van ' + ins.maanden_totaal + ' maanden', ins.maanden_totaal ? ins.maanden_gedekt / ins.maanden_totaal : null, 1, wpiT),
-      rij('score', 'Inspectiescore', 'Norm ≥ 80% · laatste 90 dagen', ins.score_90d == null ? '—' : ins.score_90d + '%', ins.score_90d == null ? null : ins.score_90d / 100, 0.8, ins.score_90d == null ? 'warn' : toon(ins.score_90d, 80, 5))
+      rij('score', 'Score werkplekinspecties', 'Norm ≥ 80% · laatste 90 dagen', ins.score_90d == null ? '—' : ins.score_90d + '%', ins.score_90d == null ? null : ins.score_90d / 100, 0.8, ins.score_90d == null ? 'warn' : toon(ins.score_90d, 80, 5))
     ];
     if (k4 && k4.n) r.push(rij('k4y', 'Externe inspectie Knowledge4You', 'Norm VORM Bouw ' + komma(k4.norm) + '%', komma(k4.laatste) + '% laatste meting', k4.laatste / 100, k4.norm / 100, toon(k4.laatste, k4.norm, 3)));
     r.push(
@@ -2821,7 +2821,7 @@ function drawKwaliteit() {
 function drawScore() {
   const el = document.getElementById('ch-score');
   const lg = document.getElementById('lg-score');
-  if (!lg.childElementCount) [['Inspecties', 'var(--cds-chart-muted)'], ['Score', 'var(--vorm-2)']].forEach(([n, c]) => { const s = mk('span'); const i = mk('i'); i.style.background = c; s.append(i, document.createTextNode(n)); lg.append(s); });
+  if (!lg.childElementCount) [['Werkplekinspecties', 'var(--cds-chart-muted)'], ['Score', 'var(--vorm-2)']].forEach(([n, c]) => { const s = mk('span'); const i = mk('i'); i.style.background = c; s.append(i, document.createTextNode(n)); lg.append(s); });
   if (!visible(el)) return;
   const s = state('per_maand');
   if (s !== 'ok') return stateBox(el, s);
