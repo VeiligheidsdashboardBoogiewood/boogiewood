@@ -1642,10 +1642,17 @@ dash.calc('wind_38m', {
     const r = d.status === 'ok' && Array.isArray(d.data) ? d.data[0] : null;
     if (!r || !r.tijd_utc) { el.textContent = ''; sec.classList.remove('bw-stale'); return; }
     const min = Math.max(0, Math.round((Date.now() - new Date(r.tijd_utc).getTime()) / 60000));
-    const oud = min > 90;
-    el.textContent = '· ' + (min < 60 ? min + ' min' : Math.floor(min / 60) + ' u ' + (min % 60) + ' min');
+    // Wind wordt op werkdagen om 07, 10, 13 en 16 uur bijgewerkt. Alleen binnen werktijd
+    // (ma-vr 07:20-17:00) telt een meting ouder dan 3,5 uur als verouderd; daarbuiten niet.
+    const nu = new Date();
+    const dag = nu.toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'Europe/Amsterdam' });
+    const [uu, mm] = nu.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Europe/Amsterdam' }).split(':').map(Number);
+    const tNu = uu * 60 + mm;
+    const werktijd = !['Sat', 'Sun'].includes(dag) && tNu >= 7 * 60 + 20 && tNu < 17 * 60;
+    const oud = werktijd && min > 210;
+    el.textContent = '· ' + (min < 60 ? min + ' min' : min < 24 * 60 ? Math.floor(min / 60) + ' u ' + (min % 60) + ' min' : 'meting ' + new Date(r.tijd_utc).toLocaleString('nl-NL', { weekday: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' }));
     el.classList.toggle('bw-oud', oud);
-    el.title = oud ? 'Meting ouder dan 1,5 uur: status niet betrouwbaar' : '';
+    el.title = oud ? 'Meting ouder dan 3,5 uur: status niet betrouwbaar' : '';
     sec.classList.toggle('bw-stale', oud);
     const act = sec.querySelector('.bw-wind-act');
     if (act && oud) act.textContent = 'Meting verouderd · controleer de kraanwindmeter';
